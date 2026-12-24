@@ -10,3 +10,18 @@ if(menuButton&&nav){
     menuButton.setAttribute('aria-expanded','false');
   }));
 }
+
+
+// Expand the floating rounded navbar into a full-width bar on scroll.
+(() => {
+  const header = document.querySelector('.mx-header.mx-dark-header');
+  if (!header) return;
+
+  const updateNavbar = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+
+  updateNavbar();
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  window.addEventListener('pageshow', updateNavbar);
+})();
