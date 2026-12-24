@@ -1,0 +1,18 @@
+RADHE & COMPANY — SEO DEPLOYMENT NOTES
+
+Included in this ZIP:
+- Unique page titles and meta descriptions for all five public pages
+- Index/follow directives, canonical URLs, Open Graph and Twitter metadata
+- Organization and WebPage structured data (JSON-LD)
+- robots.txt and sitemap.xml for https://radheandcompany.com
+
+After uploading the website to the live domain:
+1. Open Google Search Console: https://search.google.com/search-console
+2. Add and verify the Domain property radheandcompany.com (DNS verification is recommended).
+3. Open Sitemaps and submit: https://radheandcompany.com/sitemap.xml
+4. Use URL Inspection for the homepage and the four inner pages, then select Request Indexing.
+5. Confirm the website returns HTTP 200 over HTTPS and that robots.txt and sitemap.xml are publicly accessible.
+
+Important: SEO metadata and sitemap submission help Google discover the pages, but indexing and ranking are decided by Google and cannot be guaranteed. Google Search Console verification must be completed by the domain owner.
+
+Canonical URLs use the non-www domain supplied by the site owner. If the hosting setup redirects to www, update canonical and sitemap URLs consistently to the final preferred hostname.

@@ -1002,3 +1002,147 @@ a.mx-btn:focus-visible,
 @media(max-width:520px){
   .mx-header.mx-dark-header .mx-nav{padding-left:10px;padding-right:10px;}
 }
+
+
+/* Final responsive navbar refinement: keep all existing desktop styling intact. */
+@media (max-width: 1000px) {
+  .mx-header.mx-dark-header { width: calc(100% - 32px); }
+  .mx-header.mx-dark-header .mx-nav {
+    min-height: 68px;
+    height: 68px;
+    gap: 12px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .mx-header.mx-dark-header .mx-logo {
+    font-size: clamp(20px, 3vw, 27px);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .mx-header.mx-dark-header #navlinks {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 1002;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px;
+    border: 1px solid #dce7f5;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 16px 34px rgba(12,35,65,.16);
+  }
+  .mx-header.mx-dark-header #navlinks.open { display: flex; }
+  .mx-header.mx-dark-header #navlinks a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 16px;
+  }
+  .mx-header.mx-dark-header .menu-btn {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #d5e1ef;
+    border-radius: 11px;
+    background: #f4f8ff;
+    color: #10284b;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .mx-header.mx-dark-header .mx-quote {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 9px 12px 9px 15px;
+    font-size: 13px;
+  }
+  .mx-header.mx-dark-header .mx-quote b { width: 28px; height: 28px; }
+}
+@media (max-width: 600px) {
+  .mx-header.mx-dark-header { top: 8px; width: calc(100% - 20px); }
+  .mx-header.mx-dark-header .mx-nav {
+    height: 60px;
+    min-height: 60px;
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 8px;
+  }
+  .mx-header.mx-dark-header .mx-logo { font-size: clamp(17px, 5vw, 21px); }
+  .mx-header.mx-dark-header .mx-quote {
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    padding: 4px;
+    gap: 0;
+    border-radius: 50%;
+  }
+  .mx-header.mx-dark-header .mx-quote span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .mx-header.mx-dark-header .mx-quote b { width: 27px; height: 27px; }
+  .mx-header.mx-dark-header .menu-btn { width: 38px; height: 38px; flex-basis: 38px; }
+  .mx-header.mx-dark-header #navlinks { top: calc(100% + 7px); }
+  .mx-header.mx-dark-header.is-scrolled { width: 100% !important; border-radius: 0 !important; }
+}
+@media (max-width: 360px) {
+  .mx-header.mx-dark-header .mx-logo { font-size: 16px; }
+  .mx-header.mx-dark-header .mx-nav { gap: 5px; }
+}
+
+/* Crisp, consistently aligned footer contact icons. */
+.mx-footer-contact > a,
+.mx-footer-contact > p:not(.mx-footer-meta) {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+}
+.mx-footer-contact .mx-contact-icon {
+  display: inline-flex;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  margin: 1px 0 0 !important;
+  color: #7db7ff;
+}
+.mx-footer-contact .mx-contact-icon svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mobile-only navbar: hide the Contact Us CTA and keep the menu at the far right. */
+@media (max-width: 600px) {
+  .mx-header.mx-dark-header .mx-quote {
+    display: none !important;
+  }
+  .mx-header.mx-dark-header .menu-btn {
+    margin-left: auto !important;
+    order: 2;
+  }
+}
